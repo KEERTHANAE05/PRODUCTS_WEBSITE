@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Your Cart</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 30px;
+      text-align: center;
+      background-color: #f8f8f8;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: white;
+      width: 70%;
+      margin: 15px auto;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+
+    .cart-item:hover {
+      transform: scale(1.02);
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-right: 20px;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+      text-align: left;
+    }
+
+    .cart-item-details h3 {
+      margin: 0 0 5px 0;
+    }
+
+    .cart-item-details p {
+      margin: 0;
+      color: #555;
+    }
+
+    .cart-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .remove-btn, .buy-btn {
+      padding: 8px 12px;
+      font-size: 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .remove-btn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .remove-btn:hover {
+      background-color: #c0392b;
+      transform: scale(1.05);
+    }
+
+    .buy-btn {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .buy-btn:hover {
+      background-color: #218838;
+      transform: scale(1.05);
+    }
+
+    .empty {
+      color: gray;
+      font-size: 20px;
+      margin-top: 50px;
+    }
+
+    .total {
+      font-size: 20px;
+      margin-top: 30px;
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .cart-buttons {
+        flex-direction: row;
+        gap: 10px;
+        width: 100%;
+        margin-top: 10px;
+        justify-content: flex-end;
+      }
+
+      .cart-item img {
+        margin-bottom: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Your Cart</h1>
+  <div id="cartItems"></div>
+  <div id="cartTotal" class="total"></div>
+
+  <script>
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const container = document.getElementById('cartItems');
+    const totalContainer = document.getElementById('cartTotal');
+
+    function renderCart() {
+      container.innerHTML = '';
+      if (cart.length === 0) {
+        container.innerHTML = "<p class='empty'>Your cart is empty 😔</p>";
+        totalContainer.innerText = '';
+        return;
+      }
+
+      let totalPrice = 0;
+      cart.forEach((item, index) => {
+        totalPrice += item.price;
+
+        const div = document.createElement('div');
+        div.classList.add('cart-item');
+        div.innerHTML = `
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-details">
+            <h3>${item.name}</h3>
+            <p>Price: ₹${item.price}</p>
+          </div>
+          <div class="cart-buttons">
+            <button class="buy-btn" onclick="orderplaced()">BUY NOW</button>
+            <button class="remove-btn" onclick="removeItem(${index})">🗑️ Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      totalContainer.innerText = `Total Items: ${cart.length} | Total Price: ₹${totalPrice}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem('cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function orderplaced() {
+      window.location.href = "order.html";
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

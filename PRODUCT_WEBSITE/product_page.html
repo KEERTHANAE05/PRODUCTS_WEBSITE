@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Product Details</title>
+    <link rel="stylesheet" href="product.css">
+  
+</head>
+<body>
+    <i id="home-icon" onclick="window.location.href='Home.html'">🏠 Home</i>
+
+    <div class="container">
+        <div class="product-main">
+            <div class="image-container">
+                <img id="productimage" src="" alt="product">
+                <div id="discount-tag">50% OFF</div>
+            </div>                         
+
+            <div class="details-group">
+                <h1 id="productname">Product Name</h1>
+
+                <div class="ratings" id="productrating"></div>
+
+                <div class="price-section">
+                    <p id="productprice">₹0</p>
+                    <p id="originalprice">₹0</p>
+                </div>
+
+                <p id="productdescription">Product description here.</p>
+
+                <div class="option-group">
+                    <label for="size-select">Size:</label>
+                    <select id="size-select">
+                        <option value="S">Small</option>
+                        <option value="M">Medium</option>
+                        <option value="L">Large</option>
+                        <option value="XL">Extra Large</option>
+                    </select>
+                </div>
+
+                <div class="button-group">
+                    <button id="addBtn" onclick="addToCart(selectedProduct)">ADD TO CART</button>
+                    <button id="buy" onclick="window.location.href='order.html'">BUY NOW</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="products.js"></script>
+    <script src="prod.js"></script>
+    <script>
+        const selectedProduct = JSON.parse(localStorage.getItem("selectedProduct"));
+
+        if(selectedProduct){
+            document.getElementById("productname").innerText = selectedProduct.name;
+            document.getElementById("productimage").src = selectedProduct.img;
+            document.getElementById("productprice").innerText = "₹" + selectedProduct.price;
+            document.getElementById("originalprice").innerText = "₹" + (selectedProduct.price * 2);
+            document.getElementById("productrating").innerHTML = "⭐".repeat(selectedProduct.rating) + ` (${selectedProduct.rating}.0 reviews)`;
+            document.getElementById("productdescription").innerText = selectedProduct.description;
+        }
+
+        function addToCart(product) {
+            if (!product) return;
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.push({ name: product.name, price: product.price, img: product.img });
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showToast("Added to cart 🛒");
+        }
+
+        function showToast(message) {
+            const t = document.getElementById('toast');
+            t.innerText = message;
+            t.style.display = 'block';
+            t.style.opacity = 1;
+
+            setTimeout(() => {
+                t.style.opacity = 0;
+                setTimeout(() => { t.style.display = 'none'; }, 500);
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

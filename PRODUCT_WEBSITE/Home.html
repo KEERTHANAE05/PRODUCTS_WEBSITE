@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8"/>
+    <title>Buzz Products</title>
+    <link rel="stylesheet" href="Home.css"> 
+</head>
+<body>
+    <div class="full">
+        <div class="head">
+            <h1>BUZZ PRODUCTS</h1>
+        </div>      
+
+        <div class="filter-sort">
+            <label>Filter:</label>
+            <select id="filter" onchange="updateProducts()">
+              <option value="all">All</option>
+              <option value="below3500">Below ₹3500</option>
+              <option value="above4000">Above ₹4000</option>
+            </select>
+
+            <label>Sort:</label>
+            <select id="sort" onchange="updateProducts()">
+              <option value="none">Default</option>
+              <option value="lowhigh">Price Low → High</option>
+              <option value="highlow">Price High → Low</option>
+            </select>
+
+            <a href="cart.html" class="cart-icon">🛒</a> 
+        </div>
+
+        <section class="products" id="products-container"></section>
+    </div>
+
+    <div id="toast" style="display:none; position:fixed; bottom:20px; right:20px; background:#333; color:#fff; padding:10px; border-radius:5px;"></div>
+
+    <script src="products.js"></script>
+    <script src="prod.js"></script>
+</body>
+</html>
